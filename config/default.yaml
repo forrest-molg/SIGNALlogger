@@ -1,0 +1,21 @@
+mode: picoscope
+
+geekom:
+  enabled: true
+  ingest_url: "http://127.0.0.1:8010/ingest"
+  batch_size: 10
+  num_upload_workers: 3
+  post_timeout_s: 10
+  max_queue: 500
+
+stream:
+  sample_rate_hz: 1562500
+  window_ms: 1
+  cadence_ms: 1
+
+storage:
+  spool_enabled: false
+  spool_dir: "/data/spool"
+  max_spool_mb: 200
+
+devices: []

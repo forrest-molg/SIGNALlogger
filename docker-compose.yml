@@ -1,0 +1,14 @@
+services:
+  signallogger:
+    build: .
+    container_name: signallogger-app
+    privileged: true
+    network_mode: host
+    environment:
+      SIGNALLOGGER_LOG_LEVEL: DEBUG
+    volumes:
+      - ./config:/app/config
+      - ./data:/data
+      - /dev/bus/usb:/dev/bus/usb
+      - /run/udev:/run/udev:ro
+    restart: unless-stopped
